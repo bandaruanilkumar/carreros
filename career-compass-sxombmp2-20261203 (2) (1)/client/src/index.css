@@ -1,0 +1,219 @@
+/* The font import MUST be first: @import has to precede every other statement
+   (tw-animate-css is inlined by the bundler, which would otherwise push it out
+   of position and Vite warns about it on every build). */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4 is CSS-first: no tailwind.config / postcss / autoprefixer.
+   Dark mode is class-based (add `dark` on <html>/<body>); shadcn/ui token set. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+
+  /* Career Compass — deep indigo + warm amber on cream */
+  --background: #fbf8f3;
+  --foreground: #1b1730;
+  --card: #ffffff;
+  --card-foreground: #1b1730;
+  --popover: #ffffff;
+  --popover-foreground: #1b1730;
+  --primary: #3b2e7e;
+  --primary-foreground: #fbf8f3;
+  --secondary: #f1ecf9;
+  --secondary-foreground: #3b2e7e;
+  --muted: #f4f0e9;
+  --muted-foreground: #6b6480;
+  --accent: #f5a524;
+  --accent-foreground: #2a1f00;
+  --destructive: #c2410c;
+  --destructive-foreground: #fff7ed;
+  --border: #e8e1d6;
+  --input: #e8e1d6;
+  --ring: #3b2e7e;
+
+  --ink-soft: #4a4463;
+  --amber-soft: #fdf3e0;
+  --indigo-soft: #eeeaf9;
+  --success: #15803d;
+  --success-soft: #eaf6ee;
+}
+
+.dark {
+  --background: #14112a;
+  --foreground: #f4f1ea;
+  --card: #1d1938;
+  --card-foreground: #f4f1ea;
+  --popover: #1d1938;
+  --popover-foreground: #f4f1ea;
+  --primary: #b9a9f5;
+  --primary-foreground: #1a1533;
+  --secondary: #2a2450;
+  --secondary-foreground: #e6e0f7;
+  --muted: #241f42;
+  --muted-foreground: #a49dbd;
+  --accent: #f5a524;
+  --accent-foreground: #2a1f00;
+  --destructive: #f97316;
+  --destructive-foreground: #1a1533;
+  --border: #322b57;
+  --input: #322b57;
+  --ring: #b9a9f5;
+
+  --ink-soft: #c3bcd8;
+  --amber-soft: #2e2410;
+  --indigo-soft: #241f42;
+  --success: #4ade80;
+  --success-soft: #14291c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink-soft: var(--ink-soft);
+  --color-amber-soft: var(--amber-soft);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+}
+
+/* ── type scale: four visible levels ─────────────────────────────────────── */
+@layer components {
+  .t-page {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .t-section {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .t-body {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  .t-caption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .t-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+}
+
+/* ── surfaces ────────────────────────────────────────────────────────────── */
+.cc-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.cc-card-hover {
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.cc-card-hover:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  box-shadow: 0 6px 24px -12px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.cc-grain {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--primary) 12%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+/* thin progress bar */
+.cc-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+.cc-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* focus ring that matches the palette */
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  border-radius: 999px;
+}
